@@ -1,0 +1,150 @@
+{
+  "note": "Example only: this shop is fictional and runs on a test server.",
+  "status": "complete",
+  "reason": null,
+  "message": null,
+  "domain": "demo-shop.example",
+  "finalHost": "demo-shop.example",
+  "scannedAt": "2026-12-24T16:02:53.550Z",
+  "browserVersion": "Chrome/159.0.8154.113",
+  "counts": {
+    "cookies": 3,
+    "thirdPartyHosts": 3,
+    "blockedHosts": 0,
+    "fix": 5,
+    "review": 7,
+    "good": 0
+  },
+  "findings": [
+    {
+      "id": "cookies.tracker.google-ads",
+      "check": "cookies",
+      "label": "fix",
+      "title": "Google Ads / DoubleClick cookies are set before any choice",
+      "explanation": "Google Ads / DoubleClick (Google) stored cookies as soon as the homepage opened, before the visitor clicked anything. Spain's data protection authority (AEPD) says cookies that are not exempt need the visitor's consent, and that doing nothing is not consent.",
+      "action": "Ask whoever runs your website to load Google Ads / DoubleClick only after the visitor accepts it in your cookie banner.",
+      "items": [
+        "IDE (ad.doubleclick.net)"
+      ]
+    },
+    {
+      "id": "cookies.tracker.google-analytics",
+      "check": "cookies",
+      "label": "fix",
+      "title": "Google Analytics cookies are set before any choice",
+      "explanation": "Google Analytics (Google) stored cookies as soon as the homepage opened, before the visitor clicked anything. Spain's data protection authority (AEPD) says cookies that are not exempt need the visitor's consent, and that doing nothing is not consent.",
+      "action": "Ask whoever runs your website to load Google Analytics only after the visitor accepts it in your cookie banner.",
+      "items": [
+        "_ga (demo-shop.example)"
+      ]
+    },
+    {
+      "id": "cookies.unknown",
+      "check": "cookies",
+      "label": "review",
+      "title": "Other cookies are set on arrival",
+      "explanation": "These cookies were stored before any click. This tool does not recognise them. European data protection regulators (EDPB) note that a tool can list cookies but cannot tell what they are for. Spain's data protection authority (AEPD) says cookies that are not exempt need the visitor's consent.",
+      "action": "Ask your web developer what each one does. Any that is not strictly necessary should wait until the visitor agrees.",
+      "items": [
+        "shopsession (demo-shop.example)"
+      ]
+    },
+    {
+      "id": "third_parties.tracker.google-ads",
+      "check": "third_parties",
+      "label": "fix",
+      "title": "The page contacts Google Ads / DoubleClick",
+      "explanation": "The visitor's browser contacted Google Ads / DoubleClick (Google) before any click. That gives the company information such as the visitor's IP address.",
+      "action": "Ask your web developer to load Google Ads / DoubleClick only after the visitor accepts it in your cookie banner.",
+      "items": [
+        "ad.doubleclick.net"
+      ]
+    },
+    {
+      "id": "third_parties.tracker.google-analytics",
+      "check": "third_parties",
+      "label": "fix",
+      "title": "The page contacts Google Analytics",
+      "explanation": "The visitor's browser contacted Google Analytics (Google) before any click. That gives the company information such as the visitor's IP address.",
+      "action": "Ask your web developer to load Google Analytics only after the visitor accepts it in your cookie banner.",
+      "items": [
+        "www.google-analytics.com"
+      ]
+    },
+    {
+      "id": "third_parties.unknown",
+      "check": "third_parties",
+      "label": "review",
+      "title": "The page contacts other companies or servers",
+      "explanation": "These addresses belong to a different domain from your site. This tool does not recognise them.",
+      "action": "Ask your web developer what each one is for and remove any you do not need.",
+      "items": [
+        "cdn.unknown-widget.example"
+      ]
+    },
+    {
+      "id": "https.no_redirect",
+      "check": "https",
+      "label": "fix",
+      "title": "Visitors can use the site without encryption",
+      "explanation": "The plain http:// address showed a page instead of sending visitors to https://. Others on the same network could read or change what is sent.",
+      "action": "Ask your host to turn on a permanent redirect from http:// to https:// (and HTTPS itself, if it is not set up).",
+      "items": []
+    },
+    {
+      "id": "headers.hsts",
+      "check": "headers",
+      "label": "review",
+      "title": "No instruction to always use HTTPS (HSTS)",
+      "explanation": "This setting tells returning browsers to use the secure connection every time.",
+      "action": "Ask your web developer or host to add this header once HTTPS works everywhere on the site.",
+      "items": [],
+      "sample": "Strict-Transport-Security: max-age=31536000"
+    },
+    {
+      "id": "headers.csp",
+      "check": "headers",
+      "label": "review",
+      "title": "No content security policy",
+      "explanation": "A content security policy limits where the page may load code from, which reduces the harm if the site is tampered with.",
+      "action": "Ask your web developer to add a policy. Test it first, because a strict policy can break parts of a page.",
+      "items": [],
+      "sample": "Content-Security-Policy: default-src 'self'"
+    },
+    {
+      "id": "headers.nosniff",
+      "check": "headers",
+      "label": "review",
+      "title": "Browsers may guess file types",
+      "explanation": "This setting stops browsers from treating a file as a different type from the one the site declares.",
+      "action": "Ask your web developer or host to add this header.",
+      "items": [],
+      "sample": "X-Content-Type-Options: nosniff"
+    },
+    {
+      "id": "headers.referrer_policy",
+      "check": "headers",
+      "label": "review",
+      "title": "No referrer policy",
+      "explanation": "This setting controls how much of your page address is passed on to other sites when visitors follow links or the page loads outside content.",
+      "action": "Ask your web developer or host to add this header.",
+      "items": [],
+      "sample": "Referrer-Policy: strict-origin-when-cross-origin"
+    },
+    {
+      "id": "headers.frame_protection",
+      "check": "headers",
+      "label": "review",
+      "title": "Other sites can embed the page",
+      "explanation": "This setting stops other websites from showing your page inside their own, a trick used to mislead visitors into clicking.",
+      "action": "Ask your web developer or host to add one of these headers.",
+      "items": [],
+      "sample": "Content-Security-Policy: frame-ancestors 'self'"
+    }
+  ],
+  "notChecked": [],
+  "blockedHosts": [],
+  "preconnectHosts": [],
+  "unattributedHosts": [],
+  "reportPath": "demo-shop-report.html"
+}

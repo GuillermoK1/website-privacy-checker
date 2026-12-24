@@ -1,0 +1,20 @@
+{
+  "name": "web-privacy-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=3 \"tests/**/*.test.mjs\"",
+    "example": "node tests/make-example.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0",
+    "tldts": "^7.6.10"
+  },
+  "devDependencies": {
+    "selfsigned": "^5.5.0"
+  }
+}

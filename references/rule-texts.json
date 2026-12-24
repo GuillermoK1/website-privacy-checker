@@ -1,0 +1,178 @@
+{
+  "lastReviewed": "2026-12-24",
+  "sources": [
+    "https://www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf",
+    "https://www.aepd.es/documento/guia-cookies-en.pdf"
+  ],
+  "sourceTitles": {
+    "https://www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf": "European Data Protection Board (EDPB): report of the Cookie Banner Taskforce",
+    "https://www.aepd.es/documento/guia-cookies-en.pdf": "Spanish Data Protection Agency (AEPD): guide on the use of cookies"
+  },
+  "findings": {
+    "cookies.tracker": {
+      "title": "{name} cookies are set before any choice",
+      "explanation": "{name} ({company}) stored cookies as soon as the homepage opened, before the visitor clicked anything. Spain's data protection authority (AEPD) says cookies that are not exempt need the visitor's consent, and that doing nothing is not consent.",
+      "action": "Ask whoever runs your website to load {name} only after the visitor accepts it in your cookie banner.",
+      "sources": [
+        "https://www.aepd.es/documento/guia-cookies-en.pdf"
+      ]
+    },
+    "cookies.service": {
+      "title": "{name} cookies are set on arrival",
+      "explanation": "{name} ({company}) stored cookies as soon as the homepage opened. This service is not clearly a tracker, and whether it needs consent depends on how you use it.",
+      "action": "Check why your site uses {name}. If the cookie is not strictly necessary, load it only after the visitor agrees.",
+      "sources": [
+        "https://www.aepd.es/documento/guia-cookies-en.pdf"
+      ]
+    },
+    "cookies.unknown": {
+      "title": "Other cookies are set on arrival",
+      "explanation": "These cookies were stored before any click. This tool does not recognise them. European data protection regulators (EDPB) note that a tool can list cookies but cannot tell what they are for. Spain's data protection authority (AEPD) says cookies that are not exempt need the visitor's consent.",
+      "action": "Ask your web developer what each one does. Any that is not strictly necessary should wait until the visitor agrees.",
+      "sources": [
+        "https://www.edpb.europa.eu/system/files/2023-01/edpb_20230118_report_cookie_banner_taskforce_en.pdf",
+        "https://www.aepd.es/documento/guia-cookies-en.pdf"
+      ]
+    },
+    "cookies.none": {
+      "title": "No cookies before a choice",
+      "explanation": "No cookies were stored when the homepage opened without any click. Other pages, or actions on the site, were not tested.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "third_parties.tracker": {
+      "title": "The page contacts {name}",
+      "explanation": "The visitor's browser contacted {name} ({company}) before any click. That gives the company information such as the visitor's IP address.",
+      "action": "Ask your web developer to load {name} only after the visitor accepts it in your cookie banner.",
+      "sources": [
+        "https://www.aepd.es/documento/guia-cookies-en.pdf"
+      ]
+    },
+    "third_parties.service": {
+      "title": "The page uses {name}",
+      "explanation": "The visitor's browser contacted {name} ({company}). This service is not clearly a tracker, but it does receive the visitor's IP address.",
+      "action": "Check that you still need it, mention it in your privacy notice, and consider whether it can be hosted by you or loaded later.",
+      "sources": []
+    },
+    "third_parties.unknown": {
+      "title": "The page contacts other companies or servers",
+      "explanation": "These addresses belong to a different domain from your site. This tool does not recognise them.",
+      "action": "Ask your web developer what each one is for and remove any you do not need.",
+      "sources": []
+    },
+    "third_parties.flagged": {
+      "title": "The page loads from an address listed as malicious",
+      "explanation": "Cloudflare's malware-blocking service lists these addresses as malicious. The scan did not connect to them. Your site may have been tampered with, or the list may be wrong.",
+      "action": "Ask your web developer or host to check the site for unwanted code as soon as possible and remove these addresses.",
+      "sources": []
+    },
+    "third_parties.none": {
+      "title": "No other domains contacted",
+      "explanation": "The homepage only contacted its own domain. Other pages, or actions on the site, were not tested.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "https.ok": {
+      "title": "The site opens over a secure connection",
+      "explanation": "Visitors end up on HTTPS, which encrypts what they send and receive.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "https.no_redirect": {
+      "title": "Visitors can use the site without encryption",
+      "explanation": "The plain http:// address showed a page instead of sending visitors to https://. Others on the same network could read or change what is sent.",
+      "action": "Ask your host to turn on a permanent redirect from http:// to https:// (and HTTPS itself, if it is not set up).",
+      "sources": []
+    },
+    "https.unavailable": {
+      "title": "The secure connection does not work",
+      "explanation": "The site did not offer a working HTTPS connection.",
+      "action": "Ask your host to set up HTTPS with a valid certificate. Many hosts include this at no extra cost.",
+      "sources": []
+    },
+    "https.invalid_certificate": {
+      "title": "The security certificate is not valid",
+      "explanation": "The browser rejected the site's certificate, so visitors see a warning before they reach the site.",
+      "action": "Ask your host to renew or replace the certificate and to turn on automatic renewal.",
+      "sources": []
+    },
+    "headers.hsts.present": {
+      "title": "Browsers are told to always use HTTPS",
+      "explanation": "This setting tells returning browsers to use the secure connection every time.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "headers.hsts.missing": {
+      "title": "No instruction to always use HTTPS (HSTS)",
+      "explanation": "This setting tells returning browsers to use the secure connection every time.",
+      "action": "Ask your web developer or host to add this header once HTTPS works everywhere on the site.",
+      "sources": [],
+      "sample": "Strict-Transport-Security: max-age=31536000",
+      "shortName": "HSTS (always use HTTPS)",
+      "caution": "Add it only once HTTPS works everywhere on the site."
+    },
+    "headers.csp.present": {
+      "title": "A content security policy is set",
+      "explanation": "A content security policy limits where the page may load code from, which reduces the harm if the site is tampered with.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "headers.csp.missing": {
+      "title": "No content security policy",
+      "explanation": "A content security policy limits where the page may load code from, which reduces the harm if the site is tampered with.",
+      "action": "Ask your web developer to add a policy. Test it first, because a strict policy can break parts of a page.",
+      "sources": [],
+      "sample": "Content-Security-Policy: default-src 'self'",
+      "shortName": "Content Security Policy",
+      "caution": "Test it first, because a strict policy can break parts of a page."
+    },
+    "headers.nosniff.present": {
+      "title": "File types are not guessed",
+      "explanation": "This setting stops browsers from treating a file as a different type from the one the site declares.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "headers.nosniff.missing": {
+      "title": "Browsers may guess file types",
+      "explanation": "This setting stops browsers from treating a file as a different type from the one the site declares.",
+      "action": "Ask your web developer or host to add this header.",
+      "sources": [],
+      "sample": "X-Content-Type-Options: nosniff",
+      "shortName": "No file type guessing"
+    },
+    "headers.referrer_policy.present": {
+      "title": "A referrer policy is set",
+      "explanation": "This setting controls how much of your page address is passed on to other sites when visitors follow links or the page loads outside content.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "headers.referrer_policy.missing": {
+      "title": "No referrer policy",
+      "explanation": "This setting controls how much of your page address is passed on to other sites when visitors follow links or the page loads outside content.",
+      "action": "Ask your web developer or host to add this header.",
+      "sources": [],
+      "sample": "Referrer-Policy: strict-origin-when-cross-origin",
+      "shortName": "Referrer policy"
+    },
+    "headers.frame_protection.present": {
+      "title": "Other sites cannot freely embed the page",
+      "explanation": "This setting stops other websites from showing your page inside their own, a trick used to mislead visitors into clicking.",
+      "action": "Nothing to change here.",
+      "sources": []
+    },
+    "headers.frame_protection.missing": {
+      "title": "Other sites can embed the page",
+      "explanation": "This setting stops other websites from showing your page inside their own, a trick used to mislead visitors into clicking.",
+      "action": "Ask your web developer or host to add one of these headers.",
+      "sources": [],
+      "sample": "Content-Security-Policy: frame-ancestors 'self'",
+      "shortName": "Frame protection"
+    },
+    "third_parties.preconnect": {
+      "title": "The page connects to other addresses in advance",
+      "explanation": "The page opens a connection to these addresses in advance, which shares the visitor's IP address with them, though nothing was requested from them during the scan.",
+      "action": "Ask your web developer to remove this early connection (\"preconnect\") for any service you do not need, or that should wait until the visitor agrees.",
+      "sources": []
+    }
+  }
+}
